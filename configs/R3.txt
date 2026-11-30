@@ -1,0 +1,26 @@
+! Configuração do roteador R3 (Cisco 2911) - colar na aba CLI
+enable
+configure terminal
+hostname R3
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description Enlace para R4
+ ip address 10.0.34.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description Enlace para R2
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description LAN Datacenter A (DNS e Web-Loja)
+ ip address 172.16.3.1 255.255.255.0
+ no shutdown
+router ospf 1
+ router-id 3.3.3.3
+ auto-cost reference-bandwidth 1000
+ network 10.0.34.0 0.0.0.3 area 0
+ network 10.0.23.0 0.0.0.3 area 0
+ network 172.16.3.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/2
+end
+write memory

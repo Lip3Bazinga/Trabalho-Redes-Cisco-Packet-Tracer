@@ -1,0 +1,27 @@
+! Configuração do roteador R4 (Cisco 2911) - colar na aba CLI
+enable
+configure terminal
+hostname R4
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description Enlace de backup para R1
+ ip address 10.0.14.2 255.255.255.252
+ ip ospf cost 10
+ no shutdown
+interface GigabitEthernet0/1
+ description Enlace para R3
+ ip address 10.0.34.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description LAN Datacenter B (Web-Noticias)
+ ip address 172.16.4.1 255.255.255.0
+ no shutdown
+router ospf 1
+ router-id 4.4.4.4
+ auto-cost reference-bandwidth 1000
+ network 10.0.14.0 0.0.0.3 area 0
+ network 10.0.34.0 0.0.0.3 area 0
+ network 172.16.4.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/2
+end
+write memory

@@ -1,0 +1,26 @@
+! Configuração do roteador R2 (Cisco 2911) - colar na aba CLI
+enable
+configure terminal
+hostname R2
+no ip domain-lookup
+interface GigabitEthernet0/0
+ description Enlace para R3
+ ip address 10.0.23.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description Enlace principal para R1
+ ip address 10.0.12.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description LAN Filial
+ ip address 192.168.2.1 255.255.255.0
+ no shutdown
+router ospf 1
+ router-id 2.2.2.2
+ auto-cost reference-bandwidth 1000
+ network 10.0.23.0 0.0.0.3 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 192.168.2.0 0.0.0.255 area 0
+ passive-interface GigabitEthernet0/2
+end
+write memory
